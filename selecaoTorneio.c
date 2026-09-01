@@ -57,13 +57,18 @@ void mutacao (int cromossomo[]){
     }
 }
 
-void ordenar (int pop [][TAM_cromo], int aptidao[], int tamanho){
+void ordenar (int pop [][TAM_cromo], int aptidao[], int tamanho, int geracao[]){
     for (int i =0; i< tamanho - 1; i++){
         for (int j = i + 1; j < tamanho; j ++){
             if(aptidao [ i] <aptidao [j]){
                 int apt = aptidao [i];
                 aptidao[i] =  aptidao[j];
                 aptidao[j] = apt;
+
+                 int ger = geracao[i];
+                geracao[i] = geracao[j];
+                geracao[j] = ger;
+
                 for (int k = 0; k < TAM_cromo; k++){
                     int gene = pop [i][k];
                     pop[i][k] = pop [j][k];
@@ -74,7 +79,7 @@ void ordenar (int pop [][TAM_cromo], int aptidao[], int tamanho){
     }
 }
 
-void imprimir(int pop[][TAM_cromo], int aptidao[]){
+void imprimir(int pop[][TAM_cromo], int aptidao[], int geracao[]){
     printf("populacao atual: \n");
 
     for (int i = 0; i<TAM_POP; i++){
@@ -82,7 +87,7 @@ void imprimir(int pop[][TAM_cromo], int aptidao[]){
         for(int j = 0; j<TAM_cromo; j++){
             printf("%d", pop[i][j]);
         }
-        printf(" - aptidao: %d\n", aptidao[i]);
+        printf(" - aptidao: %d - geracao: %d\n", aptidao[i], geracao[i]);;
     }
 }
 
@@ -100,11 +105,19 @@ int selecao_torneio (int apitidao[]){
     return melhor;
 }
 
+void iniciarGeracao(int geracao[TAM_POP]){
+
+    for (int i = 0; i < TAM_POP; i++) {
+    geracao[i] = 0;
+}
+}
+
 int main (){
 
     srand(time(NULL));
     int pop[TAM_POP][TAM_cromo];
     int aptidao[TAM_POP];
+    int geracao[TAM_POP];
     int t = 0;
 
     //preenche a pop com cromossomos aléatorios (0  ou 1)
@@ -115,11 +128,16 @@ int main (){
     */
     avaliar_pop(pop, aptidao); 
 
+    iniciarGeracao(geracao);
+
+
+    
     while(t < MAX_GERACOES){
         t++;
         int descendente[TAM_POP][TAM_cromo];
         int aptidao_descendente[TAM_POP];
         int descendente_q = 0;
+        int geracao_descendente[TAM_POP];
 
         // Realiza 5 cruzamentos, 
         //escolhendo dois pais por torneio em cada cruzamento e gerando 2 descendentes por vez.
@@ -136,6 +154,11 @@ int main (){
                 descendente[descendente_q],
                 descendente[descendente_q + 1]
             );
+
+            //inidica a geração do descendete
+            geracao_descendente[descendente_q] = t;
+            geracao_descendente[descendente_q + 1] = t;
+
 
             //Percorre todos os genes do descendente e, com 10% de chance para cada gene, troca 0 por 1 ou 1 por 0.
             mutacao(descendente[descendente_q]);
@@ -155,6 +178,7 @@ int main (){
         //cria um vetor temporario para guardar os descentes e a população original
         int sequenciamento[TAM_POP * 2][TAM_cromo];
         int seq_aptidao[TAM_POP * 2];
+        int seq_geracao[TAM_POP * 2];
 
         //copia a populacao atual e sua apitidao para o vector temporario
         for (int i = 0; i < TAM_POP; i++){
@@ -162,6 +186,7 @@ int main (){
                 sequenciamento[i][j] = pop [i][j];
             }
             seq_aptidao[i]= aptidao[i];
+            seq_geracao[i] = geracao[i];
         }
 
         //copia os descendentes e sua apitidao para o vector temporario
@@ -170,10 +195,11 @@ int main (){
                 sequenciamento[TAM_POP + i][j] = descendente[i][j];
             }
             seq_aptidao[TAM_POP + i] = aptidao_descendente[i];
+            seq_geracao[TAM_POP + i] = geracao_descendente[i];
         }
 
         //Ordena a população temporária da maior para a menor aptidão utilizando Bubble Sort.
-        ordenar(sequenciamento, seq_aptidao, TAM_POP + descendente_q);
+        ordenar(sequenciamento, seq_aptidao, TAM_POP + descendente_q, seq_geracao);
 
         //Copia os 10 indivíduos de maior aptidão do vetor temporário para a população, formando a nova geração.
         for(int i = 0; i < TAM_POP; i++){
@@ -181,10 +207,11 @@ int main (){
                 pop[i][j] = sequenciamento[i][j];
             }
             aptidao[i] = seq_aptidao[i];
+            geracao[i] = seq_geracao[i];
         } 
     }
 
-    imprimir(pop, aptidao);
+    imprimir(pop, aptidao, geracao);
     
     return 0;
 }
