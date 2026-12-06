@@ -23,3 +23,11 @@ Thumbs.db
 
 # Logs
 *.log
+
+# cache de medidas geradas pelo script
+*.npy
+medidas_*.npy
+
+
+# corpus 
+Fake.br-Corpus-master/F
