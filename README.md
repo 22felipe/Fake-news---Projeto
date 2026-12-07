@@ -177,19 +177,19 @@ Entretanto, o desempenho obtido também evidencia limitações da utilização e
 ## 6. Estrutura do projeto
 
 ```text
-detecção/
-├── deteccao.py
-├── Fake.br-Corpus-master/
-├── .venv/
-└── medidas_n3600.npy
+Fake-news---Projeto/
+├── AB2/
+│   └── detecção/
+│       ├── .gitignore
+│       └── deteccao.py
+├── Detecção de Fake News em Português com Grafos...
+└── README.md
 ```
 
-- `deteccao.py`: implementação do processamento textual, construção dos grafos, extração das medidas, Algoritmo Genético e comparação entre classificadores.
-- `Fake.br-Corpus-master/`: conjunto de dados utilizado nos experimentos.
-- `.venv/`: ambiente virtual Python.
-- `medidas_n3600.npy`: arquivo de cache contendo as medidas extraídas dos grafos.
-
-O arquivo de cache é gerado automaticamente para evitar a repetição da extração das medidas em execuções posteriores com a mesma configuração de cache.
+- **`AB2/detecção/deteccao.py`**: implementação do processamento textual, construção dos grafos, extração das medidas, Algoritmo Genético e comparação entre classificadores.
+- **`AB2/detecção/.gitignore`**: define os arquivos e diretórios que devem ser ignorados pelo Git.
+- **Artigo em PDF**: documento que apresenta a fundamentação teórica, metodologia, experimentos e resultados obtidos no trabalho.
+- **`README.md`**: documentação geral do projeto, contendo sua descrição, metodologia e instruções de execução.
 
 ## 7. Instalação e execução
 
